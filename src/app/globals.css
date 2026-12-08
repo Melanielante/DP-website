@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+ * Desert Pasture design system
+ * Colours sampled from the logo and Strategic Plan 2027–2031 (see docs/PROJECT-BRIEF.md).
+ * Contrast vs white: teal 7.4:1 · orange 3.1:1 (large/bold text only) · orange-deep 5.0:1 · ink 14.7:1
+ */
+@theme {
+  /* Brand */
+  --color-teal: #056060;          /* primary — headings, nav, structure */
+  --color-teal-dark: #034848;     /* hover / footer */
+  --color-teal-bright: #009193;   /* decorative accents, large display only */
+  --color-teal-muted: #72a5a5;
+  --color-teal-tint: #e3f0f0;     /* soft section backgrounds */
+  --color-orange: #e97132;        /* calls to action (bold ≥16px text only) */
+  --color-orange-deep: #b8501a;   /* orange for small text, CTA hover */
+  --color-orange-tint: #fbeade;
+  --color-navy: #172c51;
+
+  /* Neutrals */
+  --color-ink: #1f2a2e;           /* body text */
+  --color-ink-soft: #4a5a5e;      /* secondary text */
+  --color-line: #d8e3e3;          /* borders, dividers */
+  --color-surface: #f7faf9;       /* off-white panels */
+
+  /* Type — Lato is loaded via next/font in layout.tsx */
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+
+  /* Shape */
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container-site: 72rem;        /* 1152px max content width */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-size: 1.0625rem; /* 17px — comfortable reading on mobile */
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-bold text-teal;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl; letter-spacing: -0.02em; }
+  h2 { @apply text-3xl md:text-4xl; letter-spacing: -0.015em; }
+  h3 { @apply text-xl md:text-2xl; }
+  h4 { @apply text-lg; }
+
+  p { text-wrap: pretty; }
+
+  a { @apply transition-colors; }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-orange-deep;
+  }
+
+  ::selection {
+    @apply bg-orange-tint text-ink;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---- Reusable utilities (Tailwind v4 @utility so they compose with variants) ---- */
+
+/* Centered page container */
+@utility container-site {
+  @apply mx-auto w-full px-5 sm:px-8;
+  max-width: var(--container-site);
+}
+
+/* Vertical rhythm for page sections */
+@utility section {
+  @apply py-16 md:py-24;
+}
+
+/* Small uppercase label above headings */
+@utility eyebrow {
+  @apply mb-3 block text-sm font-bold tracking-[0.14em] text-orange-deep uppercase;
+}
+
+/* Intro paragraph under a heading */
+@utility lead {
+  @apply text-lg text-ink-soft md:text-xl;
+  line-height: 1.6;
+}
+
+/* Buttons — shared base is repeated in each so they stay independent */
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-bold transition-colors;
+  @apply bg-orange text-white hover:bg-orange-deep;
+}
+@utility btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-bold transition-colors;
+  @apply bg-teal text-white hover:bg-teal-dark;
+}
+@utility btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-bold transition-colors;
+  @apply border-2 border-teal text-teal hover:bg-teal hover:text-white;
+}
+@utility btn-ghost-light {
+  @apply inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-bold transition-colors;
+  @apply border-2 border-white/80 text-white hover:bg-white hover:text-teal;
+}
+
+/* Cards */
+@utility card {
+  @apply rounded-card border border-line bg-white p-6 md:p-8;
+}
+@utility card-teal {
+  @apply rounded-card border-2 border-teal bg-teal-tint p-6 md:p-8;
+}
+@utility card-orange {
+  @apply rounded-card border-2 border-orange bg-orange-tint p-6 md:p-8;
+}
