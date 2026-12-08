@@ -22,7 +22,7 @@ export const atAGlance: { value: string; label: string }[] = [
   { value: "47", label: "counties in our national mandate" },
   { value: "3", label: "integrated programme areas" },
   { value: "6", label: "strategic objectives for 2027–2031" },
-  { value: "5", label: "year Strategic Plan, our first" },
+  { value: "1st", label: "five-year Strategic Plan, 2027–2031" },
 ];
 
 /** The "Our Story" narrative, in order. */
@@ -166,17 +166,20 @@ export const whoWeServe: TitledText[] = [
 ];
 
 /**
- * Excerpt from the Message from the Chair of the Board.
- * Sentences are unchanged; some passages about internal policy gaps are omitted for the public site.
+ * Message from the Chair — WEBSITE DRAFT, written for the site and awaiting the Chair's edits.
+ * It draws on the themes of the Strategic Plan's message but is not a quotation from it.
+ * Replace or edit the paragraphs below; `pullQuote` is shown large on the Home page.
  */
 export const chairMessage = {
+  draft: true,
   name: "Dr. Peter Ouma Okoth Aluoch",
   role: "Chair, Board of Directors and Acting Executive Director",
   paragraphs: [
-    "It is with great joy and gratitude that I present the first Strategic Plan of Desert Pasture, covering the period 2027 to 2031. This plan marks a defining moment in our journey.",
-    "Although we are a new organisation in law, we are not new to the work. For several years, the people behind Desert Pasture have been working alongside farming and fishing households, women entrepreneurs, young people and communities facing environmental pressure. That experience is shaping this plan. It is teaching us that sustainable change happens when communities have knowledge, skills, productive resources, markets and strong local institutions, and when economic progress, environmental care and social inclusion move together.",
-    "Our vision is of thriving, empowered and resilient communities living in harmony with their environment.",
-    "We are inviting government, development partners, the private sector, faith-based and community organisations, and all people of goodwill to walk with us. Together, we can turn dry places into green pastures and empower communities to transform their own lives.",
+    "Welcome to Desert Pasture. Our name carries a simple conviction: that dry places can become green pastures when people have the knowledge, skills, resources and support to transform them.",
+    "We are a new organisation in law, but not new to the work. For years, the people behind Desert Pasture have walked alongside farming and fishing families, women entrepreneurs and young people across Kenya. What we have learned is that lasting change comes when livelihoods, care for the environment and inclusion move forward together.",
+    "Our first Strategic Plan, for 2027 to 2031, sets out how we will do this: through sustainable food systems, climate action and environmental stewardship, and social action and skills development. Just as importantly, it commits us to building an organisation that is accountable for every shilling entrusted to it and safe for every person it serves.",
+    "We carry forward the values of compassion, integrity and service that shaped us, and we serve every community, whatever their faith or background.",
+    "I invite government, development partners, the private sector, community organisations and all people of goodwill to walk with us.",
   ],
   pullQuote: "Together, we can turn dry places into green pastures and empower communities to transform their own lives.",
 };

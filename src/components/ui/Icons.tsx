@@ -31,7 +31,17 @@ export const ArrowRightIcon = (p: IconProps) => (
   <svg {...base} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
-export const MailIcon = (p: IconProps) => (
+export const CheckIcon = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+);
+
+export const QuoteIcon = (p: IconProps) => (
+  <svg width={24} height={24} viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}>
+    <path d="M9.5 6C6.5 7.2 4.5 10 4.5 13.4V18h6v-6h-3c0-2 1.2-3.7 3-4.5L9.5 6zm10 0c-3 1.2-5 4-5 7.4V18h6v-6h-3c0-2 1.2-3.7 3-4.5L19.5 6z" />
+  </svg>
+);
+
+export const MailIcon =(p: IconProps) => (
   <svg {...base} {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
 );
 
