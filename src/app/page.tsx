@@ -1,122 +1,101 @@
-import Image from "next/image";
+import CtaBanner from "@/components/ui/CtaBanner";
+import LinkCard from "@/components/ui/LinkCard";
+import PageHero from "@/components/ui/PageHero";
+import SectionHeading from "@/components/ui/SectionHeading";
 
-// Temporary style-guide page for Step 1 — replaced by the real Home page in Step 4.
+// Temporary component showcase for Steps 1–2 — replaced by the real Home page in Step 4.
 
 const swatches = [
-  { name: "Teal", token: "teal", hex: "#056060", text: "text-white" },
-  { name: "Orange", token: "orange", hex: "#E97132", text: "text-white" },
-  { name: "Orange deep", token: "orange-deep", hex: "#B8501A", text: "text-white" },
-  { name: "Teal bright", token: "teal-bright", hex: "#009193", text: "text-white" },
-  { name: "Navy", token: "navy", hex: "#172C51", text: "text-white" },
-  { name: "Teal tint", token: "teal-tint", hex: "#E3F0F0", text: "text-ink" },
-  { name: "Orange tint", token: "orange-tint", hex: "#FBEADE", text: "text-ink" },
-  { name: "Ink", token: "ink", hex: "#1F2A2E", text: "text-white" },
+  { name: "Teal", hex: "#056060", cls: "bg-teal text-white" },
+  { name: "Orange", hex: "#E97132", cls: "bg-orange text-white" },
+  { name: "Orange deep", hex: "#B8501A", cls: "bg-orange-deep text-white" },
+  { name: "Teal bright", hex: "#009193", cls: "bg-teal-bright text-white" },
+  { name: "Navy", hex: "#172C51", cls: "bg-navy text-white" },
+  { name: "Teal tint", hex: "#E3F0F0", cls: "bg-teal-tint text-ink" },
+  { name: "Orange tint", hex: "#FBEADE", cls: "bg-orange-tint text-ink" },
+  { name: "Ink", hex: "#1F2A2E", cls: "bg-ink text-white" },
 ];
 
-const swatchBg: Record<string, string> = {
-  teal: "bg-teal",
-  orange: "bg-orange",
-  "orange-deep": "bg-orange-deep",
-  "teal-bright": "bg-teal-bright",
-  navy: "bg-navy",
-  "teal-tint": "bg-teal-tint",
-  "orange-tint": "bg-orange-tint",
-  ink: "bg-ink",
-};
-
-export default function StyleGuide() {
+export default function ComponentShowcase() {
   return (
-    <main className="flex-1">
-      <section className="section border-b border-line">
+    <>
+      <PageHero
+        eyebrow="Steps 1–2 · Design system & components"
+        title="Empowering Communities. Transforming Lives."
+        intro="A Kenyan national NGO working across all 47 counties on sustainable food systems, climate action and skills development."
+        image="/images/food-systems-aquaculture.jpg"
+        actions={
+          <>
+            <a href="#programmes" className="btn-primary">What we do</a>
+            <a href="#colours" className="btn-ghost-light">Design tokens</a>
+          </>
+        }
+      />
+
+      <section id="programmes" className="section">
         <div className="container-site">
-          <Image
-            src="/brand/logo.png"
-            alt="Desert Pasture — Empowering Communities. Transforming Lives."
-            width={412}
-            height={234}
-            preload
-            className="h-auto w-56"
+          <SectionHeading
+            eyebrow="Link cards"
+            title="Three programme areas"
+            intro="Economic opportunity, environmental care and social inclusion that reinforce one another."
           />
-          <span className="eyebrow mt-10">Step 1 · Design system</span>
-          <h1>Empowering Communities. Transforming Lives.</h1>
-          <p className="lead mt-6 max-w-2xl">
-            A Kenyan national NGO working across all 47 counties on sustainable
-            food systems, climate action and skills development.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#" className="btn-primary">Partner with us</a>
-            <a href="#" className="btn-secondary">What we do</a>
-            <a href="#" className="btn-outline">Our story</a>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <LinkCard
+              href="/what-we-do/sustainable-food-systems"
+              title="Sustainable Food Systems"
+              text="Helping farming and fishing households grow more, lose less and earn more."
+              image="/images/food-systems-aquaculture.jpg"
+              imageAlt="Fish farmers tending floating cages on a lake"
+            />
+            <LinkCard
+              href="/what-we-do/climate-action"
+              title="Climate Action"
+              text="Restoring landscapes, managing waste and creating green jobs."
+              image="/images/climate-cleanup.jpg"
+              imageAlt="Community members in hi-vis vests clearing waste"
+            />
+            <LinkCard
+              href="/what-we-do/social-action"
+              title="Social Action & Skills"
+              text="Women in Business, youth skills, sports pathways and Youth4Youths."
+              image="/images/youth-sports.jpg"
+              imageAlt="Girls playing football on a red-earth pitch"
+            />
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <PageHero
+        eyebrow="Page hero · no photo"
+        title="Our Story"
+        intro="The plain variant used on text-led inner pages like Governance or Contact."
+      />
+
+      <section id="colours" className="section">
         <div className="container-site">
-          <h2>Colours</h2>
+          <SectionHeading eyebrow="Tokens" title="Colours" />
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {swatches.map((s) => (
-              <div
-                key={s.token}
-                className={`${swatchBg[s.token]} ${s.text} rounded-card border border-line p-5`}
-              >
+              <div key={s.name} className={`${s.cls} rounded-card border border-line p-5`}>
                 <div className="font-bold">{s.name}</div>
                 <div className="text-sm opacity-80">{s.hex}</div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section bg-teal-tint">
-        <div className="container-site">
-          <h2>Typography</h2>
-          <div className="mt-8 space-y-4">
-            <h1>Heading 1</h1>
-            <h2>Heading 2</h2>
-            <h3>Heading 3</h3>
-            <p className="lead">Lead paragraph for page intros.</p>
-            <p className="max-w-2xl">
-              Body text in Lato. Desert Pasture believes communities can achieve
-              more prosperous, inclusive and resilient livelihoods when they have
-              the knowledge, skills, resources and markets they need.
-            </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <span className="btn-primary">Primary</span>
+            <span className="btn-secondary">Secondary</span>
+            <span className="btn-outline">Outline</span>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container-site grid gap-6 md:grid-cols-3">
-          <div className="card-teal">
-            <h3>Sustainable Food Systems</h3>
-            <p className="mt-3">Farming, fisheries, value addition and nutrition.</p>
-          </div>
-          <div className="card-orange">
-            <h3>Climate Action</h3>
-            <p className="mt-3">Restoration, waste management and green enterprise.</p>
-          </div>
-          <div className="card-teal">
-            <h3>Social Action &amp; Skills</h3>
-            <p className="mt-3">Women in Business, youth skills, sports and Youth4Youths.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative isolate overflow-hidden bg-teal py-24 text-white">
-        <Image
-          src="/images/climate-cleanup.jpg"
-          alt=""
-          fill
-          className="-z-10 object-cover opacity-25"
-        />
-        <div className="container-site">
-          <h2 className="text-white">Photo section</h2>
-          <p className="mt-4 max-w-xl text-white/90">
-            Full-width photo with a teal overlay — used sparingly for page heroes.
-          </p>
-          <a href="#" className="btn-ghost-light mt-8">Get involved</a>
-        </div>
-      </section>
-    </main>
+      <CtaBanner
+        title="Walk with us"
+        text="Government, development partners, the private sector and people of goodwill — together we can turn dry places into green pastures."
+        primary={{ label: "Partner With Us", href: "/get-involved#partner" }}
+        secondary={{ label: "Contact us", href: "/contact" }}
+      />
+    </>
   );
 }
