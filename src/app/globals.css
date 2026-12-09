@@ -31,7 +31,83 @@
   --radius-pill: 9999px;
 
   /* Layout */
-  --container-site: 72rem;        /* 1152px max content width */
+  --container-site: 82rem;        /* 1312px max content width — wide, minimal side gutters */
+
+  /* Floating card shadows (teal-tinted so they feel on-brand, not grey) */
+  --shadow-float: 0 18px 40px -18px rgb(5 96 96 / 0.28), 0 4px 12px -6px rgb(5 96 96 / 0.12);
+  --shadow-float-lg: 0 30px 60px -22px rgb(5 96 96 / 0.38), 0 8px 20px -8px rgb(5 96 96 / 0.16);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-enter: enter 0.9s var(--ease-out-soft) both;
+  --animate-ken-burns: ken-burns 18s ease-in-out infinite alternate;
+  --animate-draw: draw 2.2s var(--ease-out-soft) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-soft) infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(233 113 50 / 0.55); }
+    70%, 100% { box-shadow: 0 0 0 12px rgb(233 113 50 / 0); }
+  }
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ken-burns {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* ---- Header link underline: grows from the left on hover, stays for the active section ---- */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out-soft);
+}
+.nav-underline:hover::after,
+.nav-underline.is-active::after,
+.nav-underline.is-open::after {
+  transform: scaleX(1);
+}
+
+/* ---- Scroll reveal (driven by components/motion/RevealObserver) ----
+   Elements are only hidden once JS marks them pending, so content is never invisible
+   without JavaScript or for anything already on screen at load. */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.reveal-in {
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 @layer base {
@@ -81,7 +157,7 @@
 
 /* Centered page container */
 @utility container-site {
-  @apply mx-auto w-full px-5 sm:px-8;
+  @apply mx-auto w-full px-4 sm:px-6 lg:px-8;
   max-width: var(--container-site);
 }
 
@@ -103,8 +179,24 @@
 
 /* Buttons — shared base is repeated in each so they stay independent */
 @utility btn-primary {
+  @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-pill px-6 py-3 text-base font-bold transition-colors;
+  @apply bg-orange text-white shadow-[0_8px_20px_-8px_rgb(233_113_50/0.7)] hover:bg-orange-deep;
+  /* Light sweep across the button on hover */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s var(--ease-out-soft);
+  }
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
+@utility btn-white {
   @apply inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-bold transition-colors;
-  @apply bg-orange text-white hover:bg-orange-deep;
+  @apply bg-white text-orange-deep shadow-[0_8px_20px_-8px_rgb(0_0_0/0.35)] hover:bg-orange-tint;
 }
 @utility btn-secondary {
   @apply inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-bold transition-colors;
@@ -119,13 +211,35 @@
   @apply border-2 border-white/80 text-white hover:bg-white hover:text-teal;
 }
 
-/* Cards */
+/* Hover lift for clickable cards */
+@utility lift {
+  /* Tailwind v4 moves with the `translate` property, so transition that (not `transform`) */
+  @apply transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-xl;
+}
+
+/* Cards — all carry a soft teal "floating" shadow */
 @utility card {
-  @apply rounded-card border border-line bg-white p-6 md:p-8;
+  @apply rounded-card border border-line bg-white p-6 shadow-float md:p-8;
 }
 @utility card-teal {
-  @apply rounded-card border-2 border-teal bg-teal-tint p-6 md:p-8;
+  @apply rounded-card border-2 border-teal bg-teal-tint p-6 shadow-float md:p-8;
 }
 @utility card-orange {
-  @apply rounded-card border-2 border-orange bg-orange-tint p-6 md:p-8;
+  @apply rounded-card border-2 border-orange bg-orange-tint p-6 shadow-float md:p-8;
+}
+/* Strong "shouting" cards for the most important content */
+@utility card-solid-teal {
+  @apply rounded-card bg-teal p-6 text-white shadow-float-lg md:p-8;
+  & h2, & h3, & h4 { color: white; }
+}
+@utility card-solid-orange {
+  /* #B8501A keeps white body text at 5:1 contrast */
+  @apply rounded-card bg-orange-deep p-6 text-white shadow-float-lg md:p-8;
+  & h2, & h3, & h4 { color: white; }
+}
+
+/* Gentle continuous bob, staggered via --float-delay */
+@utility floating {
+  animation: var(--animate-float);
+  animation-delay: var(--float-delay, 0s);
 }

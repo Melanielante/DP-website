@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CheckList from "@/components/ui/CheckList";
+import { HeartIcon } from "@/components/ui/Icons";
 import CtaBanner from "@/components/ui/CtaBanner";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -29,7 +30,10 @@ export default function GetInvolvedPage() {
         image="/images/youth-sports.jpg"
         actions={
           <>
-            <a href="#partner" className="btn-primary">Partner with us</a>
+            <Link href="/donate" className="btn-primary">
+              <HeartIcon className="size-4" /> Donate
+            </Link>
+            <a href="#partner" className="btn-ghost-light">Partner with us</a>
             <a href="#volunteer" className="btn-ghost-light">Volunteer</a>
           </>
         }
@@ -79,15 +83,17 @@ export default function GetInvolvedPage() {
             <p className="mt-3 text-ink-soft">Support doesn&rsquo;t have to be financial. We welcome:</p>
             <CheckList items={inKindSupport} className="mt-5" />
           </div>
-          <div id="volunteer" className="card-teal scroll-mt-24 lg:col-span-2">
+          <div id="volunteer" className="card-solid-teal floating scroll-mt-24 lg:col-span-2">
             <h2 className="text-2xl">{volunteering.title}</h2>
-            <p className="mt-3">{volunteering.text}</p>
-            <Link href="/contact" className="btn-secondary mt-6">Register your interest</Link>
+            <p className="mt-3 text-white/90">{volunteering.text}</p>
+            <Link href="/contact" className="btn-primary mt-6">Register your interest</Link>
           </div>
-          <div className="card-orange lg:col-span-2">
+          <div className="card-solid-orange floating lg:col-span-2 [--float-delay:1.5s]">
             <h2 className="text-2xl">{individualGiving.title}</h2>
-            <p className="mt-3">{individualGiving.text}</p>
-            <Link href="/contact" className="btn-primary mt-6">Get in touch</Link>
+            <p className="mt-3 text-white/90">{individualGiving.text}</p>
+            <Link href="/donate" className="btn-white mt-6">
+              <HeartIcon className="size-4" /> Donate
+            </Link>
           </div>
         </div>
       </section>

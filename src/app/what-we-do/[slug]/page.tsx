@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CheckList from "@/components/ui/CheckList";
+import { HeartIcon } from "@/components/ui/Icons";
 import CtaBanner from "@/components/ui/CtaBanner";
 import LinkCard from "@/components/ui/LinkCard";
 import PageHero from "@/components/ui/PageHero";
 import SdgBadges from "@/components/ui/SdgBadges";
 import SectionHeading from "@/components/ui/SectionHeading";
-import StatStrip from "@/components/ui/StatStrip";
+import ArchMotif from "@/components/motion/ArchMotif";
+import CountUp from "@/components/motion/CountUp";
+import DonateBand from "@/components/ui/DonateBand";
 import { getProgramme, programmes } from "@/content/programmes";
 
 // One template, three statically generated pages.
@@ -41,9 +44,14 @@ export default async function ProgrammePage({ params }: PageProps<"/what-we-do/[
         intro={p.intro}
         image={p.image.src}
         actions={
-          <Link href="/get-involved#partner" className="btn-primary">
-            Partner on this programme
-          </Link>
+          <>
+            <Link href="/donate" className="btn-primary">
+              <HeartIcon className="size-4" /> Support this work
+            </Link>
+            <Link href="/get-involved#partner" className="btn-ghost-light">
+              Partner with us
+            </Link>
+          </>
         }
       />
 
@@ -54,8 +62,21 @@ export default async function ProgrammePage({ params }: PageProps<"/what-we-do/[
             <SectionHeading eyebrow="The challenge" title="Why it matters" />
             <p className="lead mt-5">{p.whyItMatters}</p>
           </div>
-          <div className="space-y-6">
-            <StatStrip stats={p.context} className={p.context.length > 1 ? "sm:!grid-cols-1" : ""} />
+          {/* Key statistics as bold, floating orange cards */}
+          <div className="grid gap-5">
+            {p.context.map((c, i) => (
+              <div
+                key={c.label}
+                className="card-solid-orange floating"
+                style={{ ["--float-delay" as string]: `${i * 1.3}s` }}
+              >
+                <p className="text-5xl font-black tracking-tight md:text-6xl">
+                  <CountUp value={c.value} />
+                </p>
+                <p className="mt-3 text-lg text-white/95">{c.label}</p>
+                <p className="mt-3 text-xs text-white/75">Source: {c.source}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -63,12 +84,17 @@ export default async function ProgrammePage({ params }: PageProps<"/what-we-do/[
       {/* Objective */}
       <section className="pb-16 md:pb-24">
         <div className="container-site">
-          <div className={p.tone === "orange" ? "card-orange" : "card-teal"}>
-            <span className="eyebrow">Our objective</span>
-            <p className="text-xl leading-relaxed font-bold text-teal md:text-2xl">{p.objective}</p>
+          <div data-reveal className="card-solid-teal relative isolate overflow-hidden md:p-12">
+            <ArchMotif
+              tone="light"
+              animate={false}
+              className="pointer-events-none absolute -right-10 -bottom-14 -z-10 w-72 opacity-[0.12]"
+            />
+            <span className="eyebrow text-orange-tint">Our objective</span>
+            <p className="max-w-4xl text-xl leading-relaxed font-bold md:text-2xl">{p.objective}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {p.strategicObjectives.map((so) => (
-                <li key={so} className="rounded-pill bg-white px-4 py-1.5 text-sm font-bold text-ink">
+                <li key={so} className="rounded-pill bg-white/15 px-4 py-1.5 text-sm font-bold text-white">
                   {so}
                 </li>
               ))}
@@ -136,8 +162,9 @@ export default async function ProgrammePage({ params }: PageProps<"/what-we-do/[
         <div className="container-site">
           <SectionHeading eyebrow="More of our work" title="Other programme areas" />
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {others.map((o) => (
+            {others.map((o, i) => (
               <LinkCard
+                floatDelay={i * 1.2}
                 key={o.slug}
                 href={`/what-we-do/${o.slug}`}
                 title={o.title}
@@ -150,9 +177,14 @@ export default async function ProgrammePage({ params }: PageProps<"/what-we-do/[
         </div>
       </section>
 
-      <CtaBanner
+      <DonateBand
         title={`Support ${p.shortTitle}`}
-        text="Partner with us to design, fund or deliver this work in communities across Kenya."
+        text="Your gift helps us bring this work to more communities across Kenya."
+      />
+
+      <CtaBanner
+        title="Partner on this programme"
+        text="Work with us to design, fund or deliver this programme in communities across Kenya."
         primary={{ label: "Partner With Us", href: "/get-involved#partner" }}
         secondary={{ label: "Contact us", href: "/contact" }}
       />

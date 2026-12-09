@@ -20,7 +20,7 @@ export default function SectionHeading({
 }: Props) {
   const centered = align === "center";
   return (
-    <div className={`${centered ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
+    <div data-reveal className={`${centered ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
       <Tag>{title}</Tag>
       {intro && <p className="lead mt-5">{intro}</p>}

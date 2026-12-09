@@ -33,6 +33,14 @@ export const site = {
     linkedin: null as string | null,
     instagram: null as string | null,
   },
+
+  // Donation channels — fill in when confirmed. Until then the Donate page shows a pledge option.
+  donate: {
+    mpesa: null as { paybill: string; account: string } | null,
+    bank: null as { bankName: string; accountName: string; accountNumber: string; branch: string; swift?: string } | null,
+    /** Link to a hosted card/online giving page, if one is set up. */
+    onlineUrl: null as string | null,
+  },
 } as const;
 
 export const mainNav: NavItem[] = [
@@ -59,7 +67,7 @@ export const mainNav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const headerCta: NavLink = { label: "Partner With Us", href: "/get-involved#partner" };
+export const headerCta: NavLink = { label: "Donate", href: "/donate" };
 
 export const footerNav: { title: string; links: NavLink[] }[] = [
   {
@@ -81,6 +89,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
   {
     title: "Get Involved",
     links: [
+      { label: "Donate", href: "/donate" },
       { label: "Partner With Us", href: "/get-involved#partner" },
       { label: "Volunteer", href: "/get-involved#volunteer" },
       { label: "Stories", href: "/stories" },

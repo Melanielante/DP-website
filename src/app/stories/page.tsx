@@ -75,9 +75,11 @@ export default function StoriesPage() {
       </section>
 
       <CtaBanner
+        tone="orange"
         title="Be part of the next story"
-        primary={{ label: "Get Involved", href: "/get-involved" }}
-        secondary={{ label: "Contact us", href: "/contact" }}
+        text="Your support helps write the next chapter for communities across Kenya."
+        primary={{ label: "Donate", href: "/donate" }}
+        secondary={{ label: "Get Involved", href: "/get-involved" }}
       />
     </>
   );

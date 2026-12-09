@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CtaBanner from "@/components/ui/CtaBanner";
+import DonateBand from "@/components/ui/DonateBand";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -97,6 +98,8 @@ export default function WhatWeDoPage() {
           </div>
         </div>
       </section>
+
+      <DonateBand />
 
       <CtaBanner
         title="Partner on a programme"

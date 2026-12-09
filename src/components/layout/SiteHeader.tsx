@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { headerCta, mainNav, type NavItem } from "@/lib/site";
-import { ArrowRightIcon, ChevronDownIcon, CloseIcon, MenuIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, ChevronDownIcon, CloseIcon, HeartIcon, MenuIcon } from "@/components/ui/Icons";
 
 function isActive(pathname: string, href: string) {
   const path = href.split("#")[0];
@@ -105,8 +105,8 @@ export default function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                    className={`block rounded-pill px-4 py-2 font-bold hover:text-teal ${
-                      isActive(pathname, item.href) ? "text-teal" : "text-ink"
+                    className={`nav-underline block rounded-pill px-4 py-2 font-bold hover:text-teal ${
+                      isActive(pathname, item.href) ? "is-active text-teal" : "text-ink"
                     }`}
                   >
                     {item.label}
@@ -118,7 +118,12 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href={headerCta.href} className="btn-primary hidden px-5 py-2.5 sm:inline-flex">
+          <Link
+            href={headerCta.href}
+            aria-current={pathname === headerCta.href ? "page" : undefined}
+            className="btn-primary animate-pulse-ring px-4 py-2.5 sm:px-6"
+          >
+            <HeartIcon className="size-4" />
             {headerCta.label}
           </Link>
           <button
@@ -177,9 +182,13 @@ export default function SiteHeader() {
               </li>
             ))}
           </ul>
-          <div className="container-site pb-10">
+          <div className="container-site grid gap-3 pb-10">
             <Link href={headerCta.href} className="btn-primary w-full">
+              <HeartIcon className="size-4" />
               {headerCta.label}
+            </Link>
+            <Link href="/get-involved#partner" className="btn-outline w-full">
+              Partner With Us
             </Link>
           </div>
         </nav>
@@ -213,9 +222,9 @@ function DesktopDropdown({
         aria-expanded={open}
         aria-controls={menuId}
         onClick={onToggle}
-        className={`flex items-center gap-1 rounded-pill px-4 py-2 font-bold hover:text-teal ${
-          active ? "text-teal" : "text-ink"
-        }`}
+        className={`nav-underline flex items-center gap-1 rounded-pill px-4 py-2 font-bold hover:text-teal ${
+          active ? "is-active text-teal" : "text-ink"
+        } ${open ? "is-open" : ""}`}
       >
         {item.label}
         <ChevronDownIcon className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />

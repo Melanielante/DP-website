@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CtaBanner from "@/components/ui/CtaBanner";
+import DonateBand from "@/components/ui/DonateBand";
 import LinkCard from "@/components/ui/LinkCard";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -51,13 +52,13 @@ export default function AboutPage() {
       <section className="section bg-surface">
         <div className="container-site">
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-card bg-teal p-8 text-white md:p-10">
+            <div className="card-solid-teal floating md:p-10">
               <span className="text-sm font-bold tracking-[0.14em] text-white/80 uppercase">Our vision</span>
               <p className="mt-4 text-2xl leading-snug font-bold md:text-3xl">{vision}</p>
             </div>
-            <div className="rounded-card bg-orange-tint p-8 md:p-10">
-              <span className="text-sm font-bold tracking-[0.14em] text-orange-deep uppercase">Our mission</span>
-              <p className="mt-4 text-xl leading-relaxed text-ink">{mission}</p>
+            <div className="card-solid-orange floating md:p-10 [--float-delay:1.5s]">
+              <span className="text-sm font-bold tracking-[0.14em] text-white/85 uppercase">Our mission</span>
+              <p className="mt-4 text-xl leading-relaxed">{mission}</p>
             </div>
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
@@ -174,9 +175,11 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <DonateBand title="Help us turn dry places into green pastures" />
+
       <CtaBanner
         title="Partner with us"
-        text="Help us turn dry places into green pastures."
+        text="Government, development partners, businesses and community organisations: let's work together."
         primary={{ label: "Get Involved", href: "/get-involved" }}
         secondary={{ label: "Contact us", href: "/contact" }}
       />

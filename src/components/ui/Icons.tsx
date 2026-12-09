@@ -31,7 +31,17 @@ export const ArrowRightIcon = (p: IconProps) => (
   <svg {...base} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
-export const CheckIcon = (p: IconProps) => (
+export const HeartIcon = (p: IconProps) => (
+  <svg width={24} height={24} viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}>
+    <path d="M12 20.5s-7.5-4.6-9.4-9.3C1.3 8 3.2 4.5 6.6 4.5c2 0 3.5 1.1 5.4 3.2 1.9-2.1 3.4-3.2 5.4-3.2 3.4 0 5.3 3.5 4 6.7-1.9 4.7-9.4 9.3-9.4 9.3z" />
+  </svg>
+);
+
+export const ShieldIcon = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+);
+
+export const CheckIcon =(p: IconProps) => (
   <svg {...base} {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 
