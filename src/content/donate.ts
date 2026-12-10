@@ -47,19 +47,19 @@ export const otherWaysToGive = [
   {
     title: "Give in kind",
     text: "Equipment, training venues, transport, professional skills or agricultural inputs.",
-    href: "/get-involved#volunteer",
+    href: "/partnerships#volunteer",
     cta: "See what we need",
   },
   {
     title: "Partner as a business",
     text: "Corporate social investment, sponsorships, apprenticeships and market partnerships.",
-    href: "/get-involved#private-sector",
+    href: "/partnerships#private-sector",
     cta: "Corporate partnerships",
   },
   {
     title: "Give your time",
     text: "Share your skills and local knowledge as a volunteer.",
-    href: "/get-involved#volunteer",
+    href: "/partnerships#volunteer",
     cta: "Volunteer with us",
   },
 ] as const;

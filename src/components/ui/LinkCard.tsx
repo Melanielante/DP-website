@@ -1,7 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { ReactNode } from "react";
+import FadeImage from "@/components/ui/FadeImage";
 import { ArrowRightIcon } from "@/components/ui/Icons";
+
+type Tone = "food" | "climate" | "skills" | "white";
 
 type Props = {
   href: string;
@@ -10,12 +12,22 @@ type Props = {
   image?: string;
   imageAlt?: string;
   linkLabel?: string;
-  tone?: "teal" | "orange";
-  /** Set to make the card bob gently (seconds of delay, to stagger a row). */
-  floatDelay?: number;
+  /** Soft tinted background (design programme cards). */
+  tone?: Tone;
+  /** Icon shown in a chip overlapping the photo edge (design). */
+  icon?: ReactNode;
+  /** Small pill tag above the title. */
+  tag?: string;
 };
 
-/** Clickable card with optional photo — used for programmes, stories and pathways. */
+const toneBg: Record<Tone, string> = {
+  food: "bg-food",
+  climate: "bg-climate",
+  skills: "bg-skills",
+  white: "bg-white",
+};
+
+/** Design "programme-card" / "story-card": photo, overlapping icon chip, title, text, underlined link. */
 export default function LinkCard({
   href,
   title,
@@ -23,44 +35,45 @@ export default function LinkCard({
   image,
   imageAlt = "",
   linkLabel = "Learn more",
-  tone = "teal",
-  floatDelay,
+  tone = "white",
+  icon,
+  tag,
 }: Props) {
-  const accent = tone === "orange" ? "bg-orange" : "bg-teal";
-  const floating = floatDelay !== undefined;
   return (
-    <div className={floating ? "floating" : undefined} style={floating ? ({ "--float-delay": `${floatDelay}s` } as CSSProperties) : undefined}>
-      <Link
-        href={href}
-        className="group lift flex h-full flex-col overflow-hidden rounded-card border border-line bg-white shadow-float"
-      >
-        {image ? (
-          <div className="relative aspect-[3/2] overflow-hidden">
-            <Image
-              src={image}
-              alt={imageAlt}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            {/* Colour bar slides in on hover */}
-            <span
-              className={`absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100 ${accent}`}
-              aria-hidden
-            />
-          </div>
-        ) : (
-          <div className={`h-1.5 ${accent}`} />
-        )}
-        <div className="flex flex-1 flex-col p-6 md:p-7">
-          <h3>{title}</h3>
-          <p className="mt-3 flex-1 text-ink-soft">{text}</p>
-          <span className="mt-5 inline-flex items-center gap-2 font-bold text-orange-deep group-hover:text-teal">
-            {linkLabel}
-            <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
-          </span>
+    <Link
+      href={href}
+      data-reveal
+      className={`group lift flex h-full flex-col overflow-hidden rounded-[20px] border border-teal-dark/12 shadow-float ${toneBg[tone]}`}
+    >
+      {image && (
+        <div className="relative aspect-[1.65] overflow-hidden bg-[#dce8dc]">
+          <FadeImage
+            src={image}
+            alt={imageAlt}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.045]"
+          />
         </div>
-      </Link>
-    </div>
+      )}
+      <div className="flex flex-1 flex-col items-start p-[18px] md:p-[25px]">
+        {icon && (
+          <span
+            className={`relative z-10 grid size-[47px] place-items-center rounded-[10px] border-2 border-white bg-[#dfefe2] text-teal-dark ${
+              image ? "-mt-10 md:-mt-[49px]" : ""
+            }`}
+          >
+            {icon}
+          </span>
+        )}
+        {tag && <span className="tag mt-1">{tag}</span>}
+        <h3 className="my-3">{title}</h3>
+        <p className="mb-4 text-ink-soft">{text}</p>
+        <span className="text-link mt-auto">
+          {linkLabel}
+          <ArrowRightIcon className="size-[18px] transition-transform group-hover:translate-x-1" />
+        </span>
+      </div>
+    </Link>
   );
 }

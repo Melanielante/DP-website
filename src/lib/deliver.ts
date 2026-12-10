@@ -15,7 +15,8 @@ export type Submission =
       contact: string;
       location: string;
       details: string;
-    };
+    }
+  | { kind: "newsletter"; email: string };
 
 export type DeliveryResult = { ok: true } | { ok: false; reason: "not-configured" | "failed" };
 

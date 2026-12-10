@@ -133,6 +133,30 @@ export const approach: TitledText[] = [
   },
 ];
 
+/** "How we work" accordion on Home and About (Figma design; consistent with plan 2.4). */
+export const approaches: { title: string; text: string; icon: "people" | "sun" | "leaf" | "heart" }[] = [
+  {
+    title: "Community-led development",
+    text: "Communities define their priorities and shape decisions from the start. Local knowledge and leadership guide what we do.",
+    icon: "people",
+  },
+  {
+    title: "Economic empowerment",
+    text: "Skills, enterprise and market opportunities help people build more secure livelihoods on their own terms.",
+    icon: "sun",
+  },
+  {
+    title: "Environmental sustainability",
+    text: "We connect livelihoods with the long-term health of the ecosystems that support them.",
+    icon: "leaf",
+  },
+  {
+    title: "Inclusive partnerships",
+    text: "We bring community, institutional and private-sector perspectives together while making space for those often left out.",
+    icon: "heart",
+  },
+];
+
 /** What makes Desert Pasture distinctive (2.8). */
 export const whatMakesUsDifferent: TitledText[] = [
   {

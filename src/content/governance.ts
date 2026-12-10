@@ -7,6 +7,11 @@ export type BoardMember = {
   name: string;
   role: string;
   note?: string;
+  /**
+   * Portrait photo path under /public, e.g. "/images/board/peter-aluoch.jpg".
+   * Square images work best (at least 400×400). Initials are shown until a photo is added.
+   */
+  photo?: string;
 };
 
 export const board: BoardMember[] = [
@@ -14,6 +19,7 @@ export const board: BoardMember[] = [
     name: "Dr. Peter Ouma Okoth Aluoch",
     role: "Chair",
     note: "Serving as Acting Executive Director during the transition",
+    photo: "/images/board/peter-aluoch.webp",
   },
   { name: "Roseline Akoth Oluoch", role: "Secretary" },
   { name: "Nancy Akoth Odhiambo", role: "Treasurer", note: "Leads Board oversight of finance, audit and risk" },

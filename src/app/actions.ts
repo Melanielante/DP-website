@@ -40,6 +40,23 @@ export async function submitContact(_prev: FormState, data: FormData): Promise<F
   return { status: "success", message: "Thank you, your message has been sent. We'll get back to you soon." };
 }
 
+export async function subscribeNewsletter(_prev: FormState, data: FormData): Promise<FormState> {
+  if (field(data, "website")) return { status: "success", message: "Thank you for subscribing." };
+  const email = field(data, "email", 200);
+  if (!EMAIL_RE.test(email)) {
+    return { status: "error", message: "Please enter a valid email address.", errors: { email: "invalid" }, values: { email } };
+  }
+  const result = await deliver({ kind: "newsletter", email });
+  if (!result.ok) {
+    return {
+      status: "error",
+      message: result.reason === "not-configured" ? "Newsletter sign-up opens soon. Please check back." : FAILED,
+      values: { email },
+    };
+  }
+  return { status: "success", message: "Thank you for subscribing." };
+}
+
 export async function submitFeedback(_prev: FormState, data: FormData): Promise<FormState> {
   if (field(data, "website")) return { status: "success", message: "Thank you. Your report has been received." };
 

@@ -1,67 +1,80 @@
 @import "tailwindcss";
 
 /*
- * Desert Pasture design system
- * Colours sampled from the logo and Strategic Plan 2027–2031 (see docs/PROJECT-BRIEF.md).
- * Contrast vs white: teal 7.4:1 · orange 3.1:1 (large/bold text only) · orange-deep 5.0:1 · ink 14.7:1
+ * Desert Pasture design system — based on the Figma Make design (Dec 2026).
+ * Fonts: Manrope 800 (headings) + DM Sans (body), loaded via next/font in layout.tsx.
+ * Contrast (measured): deep on cream 9.4:1 · rust italic on cream 5.5:1 · muted on cream 7.1:1 ·
+ * dark text on orange 5.3:1 · white on rust 5.7:1 · peach on deep 5.2:1 · white on teal 7.1:1.
+ * Never put white text on orange (#ED7539, 2.9:1) — buttons use dark text.
  */
 @theme {
   /* Brand */
-  --color-teal: #056060;          /* primary — headings, nav, structure */
-  --color-teal-dark: #034848;     /* hover / footer */
-  --color-teal-bright: #009193;   /* decorative accents, large display only */
+  --color-teal: #00635f;          /* primary — links, active states */
+  --color-teal-dark: #004c48;     /* "deep" — headings, dark sections, footer */
+  --color-teal-bright: #079393;   /* focus rings, orbit ring */
   --color-teal-muted: #72a5a5;
-  --color-teal-tint: #e3f0f0;     /* soft section backgrounds */
-  --color-orange: #e97132;        /* calls to action (bold ≥16px text only) */
-  --color-orange-deep: #b8501a;   /* orange for small text, CTA hover */
-  --color-orange-tint: #fbeade;
-  --color-navy: #172c51;
+  --color-teal-tint: #e9f2e8;     /* tags, notices, icon chips */
+  --color-orange: #ed7539;        /* buttons (dark text), accents */
+  --color-orange-hover: #ff9055;
+  --color-orange-deep: #ad461f;   /* "rust" — italic highlights, solid orange cards (white text) */
+  --color-orange-tint: #fce8dc;
+  --color-peach: #ffa775;         /* italic highlights on dark green */
+  --color-cream: #fff9ef;         /* page background */
+  --color-sage: #f4f7f2;          /* alternate sections */
+  --color-sand: #f6ebda;          /* hero eyebrow pill */
+  --color-food: #fff3df;
+  --color-climate: #e8f3ed;
+  --color-skills: #fce8dc;
 
   /* Neutrals */
-  --color-ink: #1f2a2e;           /* body text */
-  --color-ink-soft: #4a5a5e;      /* secondary text */
-  --color-line: #d8e3e3;          /* borders, dividers */
-  --color-surface: #f7faf9;       /* off-white panels */
+  --color-ink: #202b29;
+  --color-ink-soft: #475953;      /* "muted" */
+  --color-button-ink: #26241b;    /* text on orange buttons */
+  --color-line: #d6e3dc;
+  --color-surface: #f4f7f2;
 
-  /* Type — Lato is loaded via next/font in layout.tsx */
-  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  /* Type */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   /* Shape */
-  --radius-card: 1rem;
+  --radius-card: 1.25rem;
   --radius-pill: 9999px;
 
-  /* Layout */
-  --container-site: 82rem;        /* 1312px max content width — wide, minimal side gutters */
+  /* Layout — design: min(100% - 112px, 1280px) */
+  --container-site: 80rem;
 
-  /* Floating card shadows (teal-tinted so they feel on-brand, not grey) */
-  --shadow-float: 0 18px 40px -18px rgb(5 96 96 / 0.28), 0 4px 12px -6px rgb(5 96 96 / 0.12);
-  --shadow-float-lg: 0 30px 60px -22px rgb(5 96 96 / 0.38), 0 8px 20px -8px rgb(5 96 96 / 0.16);
+  /* Shadows — soft, warm-green tinted as in the design */
+  --shadow-float: 0 1px 2px rgb(23 60 48 / 0.05), 0 12px 32px -12px rgb(23 60 48 / 0.24);
+  --shadow-float-lg: 0 2px 4px rgb(23 60 48 / 0.06), 0 26px 52px -18px rgb(23 60 48 / 0.34);
+  --shadow-lift: 0 4px 10px rgb(23 60 48 / 0.07), 0 34px 64px -20px rgb(23 60 48 / 0.42);
+  --shadow-badge: 0 8px 24px rgb(35 60 48 / 0.17);
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
   --animate-enter: enter 0.9s var(--ease-out-soft) both;
   --animate-ken-burns: ken-burns 18s ease-in-out infinite alternate;
   --animate-draw: draw 2.2s var(--ease-out-soft) both;
-  --animate-float: float 7s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
   --animate-marquee: marquee 40s linear infinite;
-  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-soft) infinite;
+  /* Three pulses after load, then rest: box-shadow animations repaint every frame, and constant pulsing distracts */
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-soft) 1.2s 3;
 
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
   @keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 rgb(233 113 50 / 0.55); }
-    70%, 100% { box-shadow: 0 0 0 12px rgb(233 113 50 / 0); }
+    0% { box-shadow: 0 0 0 0 rgb(237 117 57 / 0.55); }
+    70%, 100% { box-shadow: 0 0 0 12px rgb(237 117 57 / 0); }
   }
-
   @keyframes enter {
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: none; }
   }
   @keyframes ken-burns {
     from { transform: scale(1); }
-    to { transform: scale(1.12); }
+    to { transform: scale(1.08); }
   }
   @keyframes draw {
     from { stroke-dashoffset: 1; }
@@ -69,177 +82,374 @@
   }
   @keyframes float {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-8px); }
   }
 }
 
-/* ---- Header link underline: grows from the left on hover, stays for the active section ---- */
-.nav-underline {
-  position: relative;
-}
+/* ---- Header link underline (design: 2px orange, grows from left) ---- */
+.nav-underline { position: relative; }
 .nav-underline::after {
   content: "";
   position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 0.2rem;
+  left: 0;
+  right: 0;
+  bottom: 5px;
   height: 2px;
-  border-radius: 2px;
   background: var(--color-orange);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.3s var(--ease-out-soft);
+  transition: transform 0.2s;
 }
 .nav-underline:hover::after,
-.nav-underline.is-active::after,
-.nav-underline.is-open::after {
-  transform: scaleX(1);
+.nav-underline.is-active::after { transform: scaleX(1); }
+
+/* ---- Hero headline underline swoosh under the italic word ---- */
+.swoosh { position: relative; display: inline-block; }
+.swoosh::after {
+  position: absolute;
+  content: "";
+  left: 1%;
+  right: 0;
+  bottom: -7px;
+  height: 11px;
+  border-top: 3px solid var(--color-orange);
+  border-radius: 48% 55% 0 0;
+  transform: rotate(-3deg);
 }
 
-/* ---- Scroll reveal (driven by components/motion/RevealObserver) ----
-   Elements are only hidden once JS marks them pending, so content is never invisible
-   without JavaScript or for anything already on screen at load. */
-.reveal-pending {
-  opacity: 0;
-  transform: translateY(28px);
+/* ---- Floating tilted badges (hero photo labels) ---- */
+@keyframes badge-float {
+  0%, 100% { transform: translateY(0) rotate(var(--angle, 0deg)); }
+  50% { transform: translateY(-8px) rotate(var(--angle, 0deg)); }
 }
-.reveal-in {
-  transition:
-    opacity 0.8s var(--ease-out-soft),
-    transform 0.8s var(--ease-out-soft);
-  transition-delay: var(--reveal-delay, 0ms);
+.badge-float {
+  transform: rotate(var(--angle, 0deg));
+  animation: badge-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ---- County map draw-in + pins (used by components/design/KenyaMap3D) ----
+   Default state is fully drawn (no-JS / reduced motion). JS adds .is-armed to hide,
+   then .is-in to play a west→east draw-and-fill wave. */
+.county-map .county {
+  fill: #dfefe2;
+  stroke: var(--color-teal-dark);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: fill 0.2s;
+  cursor: default;
+}
+.county-map .county:hover { fill: #b9dccb; }
+.county-map .county.is-active { fill: var(--color-orange); }
+.county-map .county.is-active:hover { fill: var(--color-orange-hover); }
+.county-map.is-armed .county { stroke-dashoffset: 1; fill-opacity: 0; }
+.county-map.is-in .county {
+  animation: county-draw 1.3s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes county-draw {
+  0% { stroke-dashoffset: 1; fill-opacity: 0; }
+  55% { stroke-dashoffset: 0; fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+/* Circle is centred on its group's origin, so scale from 0 0 (SVG "center" would mean the map's centre) */
+.county-pin-pulse { fill: var(--color-orange); opacity: 0.35; transform-origin: 0 0; animation: pin-pulse 2.2s ease-out infinite; }
+@keyframes pin-pulse {
+  0% { transform: scale(0.6); opacity: 0.5; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.county-map.is-armed .county-pin { opacity: 0; }
+/* Opacity only: a CSS transform here would override the pin's SVG translate() position */
+@keyframes pin-in { from { opacity: 0; } to { opacity: 1; } }
+.county-map.is-in .county-pin { animation: pin-in 0.6s var(--ease-out-soft) both; animation-delay: var(--d, 1600ms); }
+
+/* ---- 3D footprint map (components/design/KenyaMap3D) ---- */
+.kenya-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 60% 50%, #000 40%, transparent 85%);
+}
+.kenya-stage { perspective: 1500px; }
+.kenya-tilt {
+  transform: rotateX(34deg) rotateZ(-7deg) scale(1.28);
+  transform-origin: 50% 55%;
+  transition: transform 0.9s var(--ease-out-soft);
+}
+@media (max-width: 767px) {
+  .kenya-tilt { transform: rotateX(24deg) rotateZ(-5deg) scale(1.08); }
+}
+.kenya-zoom {
+  transform-origin: 0 0;
+  transition: transform 0.85s var(--ease-out-soft);
+}
+.kenya-3d .county {
+  stroke: rgb(255 255 255 / 0.5);
+  stroke-width: 0.6;
+  cursor: pointer;
+  transition: opacity 0.4s;
+}
+.kenya-3d .county.is-dim { opacity: 0.45; }
+.kenya-3d.is-armed .kenya-texture { opacity: 0; }
+.kenya-3d.is-in .kenya-texture { animation: pin-in 1s ease-out 1.2s both; }
+@keyframes kenya-rise {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--o)); }
+}
+.kenya-rise { animation: kenya-rise 0.32s var(--ease-out-soft) forwards; }
+.kenya-lifted > path:first-child { animation: pin-in 0.32s ease-out both; }
+
+/* ---- Floating cards: children of .float-grid bob gently, out of step with each other ---- */
+@keyframes card-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .float-grid > * { animation: card-float 7s ease-in-out infinite; will-change: translate; }
+  .float-grid > :nth-child(3n + 2) { animation-delay: -2.3s; }
+  .float-grid > :nth-child(3n + 3) { animation-delay: -4.6s; }
+}
+
+/* ---- Image loading: shimmer placeholder until the photo fades in (components/ui/FadeImage) ---- */
+/* Opacity-only pulse: runs on the compositor (GPU) with no repaint, unlike animating background-position */
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+/* Hide only while loading, and only when JS will reveal it (no-JS visitors always see images) */
+@media (scripting: enabled) {
+  .fade-img { transition: opacity 0.6s var(--ease-out-soft), scale 0.7s var(--ease-out-soft); }
+  .fade-img:not(.is-loaded) { opacity: 0; scale: 1.04; }
+}
+.img-loading {
+  background: linear-gradient(100deg, #dce8dc 30%, #eef4ee 50%, #dce8dc 70%);
+  animation: shimmer 1.6s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* ---- Scroll reveal: pure CSS scroll-driven animations ----
+   No JavaScript touches the DOM, so server and client HTML always match (no hydration mismatch).
+   Browsers without animation-timeline support simply show content without the fade.
+   Targets explicit [data-reveal] and cards; skips anything that already runs its own animation. */
+/* Uses transform (not translate) so it never fights the hover lift, which animates `translate`. */
+@keyframes scroll-reveal {
+  from { opacity: 0; transform: translateY(48px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes org-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main :is([data-reveal], .card, .card-teal, .card-orange, .card-solid-teal, .card-solid-orange):not(.floating, .animate-enter) {
+      animation: scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    /* Cascade: cards that enter together in a row reveal one after another */
+    main .grid > :nth-child(3n + 2):is([data-reveal], .card, .card-teal, .card-orange, .card-solid-teal, .card-solid-orange):not(.floating, .animate-enter) {
+      animation-range: entry 12% entry 72%;
+    }
+    main .grid > :nth-child(3n + 3):is([data-reveal], .card, .card-teal, .card-orange, .card-solid-teal, .card-solid-orange):not(.floating, .animate-enter) {
+      animation-range: entry 24% entry 88%;
+    }
+    /* Floating cards also scroll-reveal: two animations, two timelines.
+       Selectors match the specificity of the rules above (incl. :not) so these win by source order. */
+    main .float-grid > :is([data-reveal], .card, .card-teal, .card-orange, .card-solid-teal, .card-solid-orange):not(.floating, .animate-enter) {
+      animation: scroll-reveal linear both, card-float 7s ease-in-out infinite;
+      animation-timeline: view(), auto;
+      animation-range: entry 0% entry 55%, normal;
+    }
+    main .float-grid > :nth-child(3n + 2):is([data-reveal], .card, .card-teal, .card-orange, .card-solid-teal, .card-solid-orange):not(.floating, .animate-enter) {
+      animation-range: entry 12% entry 72%, normal;
+      animation-delay: 0s, -2.3s;
+    }
+    main .float-grid > :nth-child(3n + 3):is([data-reveal], .card, .card-teal, .card-orange, .card-solid-teal, .card-solid-orange):not(.floating, .animate-enter) {
+      animation-range: entry 24% entry 88%, normal;
+      animation-delay: 0s, -4.6s;
+    }
+    /* Org-chart connectors draw downward as the chart scrolls into view */
+    .org-line {
+      animation: org-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 45%;
+    }
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply bg-white font-sans text-ink antialiased;
-    font-size: 1.0625rem; /* 17px — comfortable reading on mobile */
-    line-height: 1.7;
+    @apply bg-cream font-sans text-ink;
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
   h1, h2, h3, h4 {
-    @apply font-bold text-teal;
-    line-height: 1.2;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    color: var(--color-teal-dark);
     text-wrap: balance;
   }
-  h1 { @apply text-4xl md:text-5xl lg:text-6xl; letter-spacing: -0.02em; }
-  h2 { @apply text-3xl md:text-4xl; letter-spacing: -0.015em; }
-  h3 { @apply text-xl md:text-2xl; }
-  h4 { @apply text-lg; }
+  h1 { font-size: clamp(2.8rem, 6vw, 5.4rem); letter-spacing: -0.065em; }
+  h2 { font-size: clamp(2.2rem, 4.45vw, 4rem); }
+  h3 { font-size: clamp(1.3rem, 2vw, 1.8rem); }
+  h4 { font-size: 1.125rem; letter-spacing: -0.02em; }
+
+  /* Signature italic highlight: rust on light backgrounds, peach on dark */
+  h1 em, h2 em, h3 em, p em.hl {
+    color: var(--color-orange-deep);
+    font-style: italic;
+    font-weight: inherit;
+  }
+  .on-dark h1 em, .on-dark h2 em, .on-dark h3 em { color: var(--color-peach); }
 
   p { text-wrap: pretty; }
-
   a { @apply transition-colors; }
+  button { cursor: pointer; }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-orange-deep;
+    outline: 3px solid var(--color-teal-bright);
+    outline-offset: 4px;
   }
 
-  ::selection {
-    @apply bg-orange-tint text-ink;
-  }
+  ::selection { @apply bg-orange-tint text-ink; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
 }
 
-/* ---- Reusable utilities (Tailwind v4 @utility so they compose with variants) ---- */
+/* ---- Reusable utilities ---- */
 
-/* Centered page container */
 @utility container-site {
-  @apply mx-auto w-full px-4 sm:px-6 lg:px-8;
-  max-width: var(--container-site);
+  @apply mx-auto w-full px-5 md:px-9 lg:px-14;
+  max-width: calc(var(--container-site) + 7rem);
 }
 
-/* Vertical rhythm for page sections */
 @utility section {
-  @apply py-16 md:py-24;
+  padding-block: clamp(62px, 7vw, 108px);
 }
 
-/* Small uppercase label above headings */
+/* Eyebrow: orange dot + uppercase label (design) */
 @utility eyebrow {
-  @apply mb-3 block text-sm font-bold tracking-[0.14em] text-orange-deep uppercase;
-}
-
-/* Intro paragraph under a heading */
-@utility lead {
-  @apply text-lg text-ink-soft md:text-xl;
-  line-height: 1.6;
-}
-
-/* Buttons — shared base is repeated in each so they stay independent */
-@utility btn-primary {
-  @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-pill px-6 py-3 text-base font-bold transition-colors;
-  @apply bg-orange text-white shadow-[0_8px_20px_-8px_rgb(233_113_50/0.7)] hover:bg-orange-deep;
-  /* Light sweep across the button on hover */
-  &::after {
+  @apply mb-3 inline-flex items-center gap-2.5 text-sm font-extrabold tracking-[0.105em] text-teal-dark uppercase;
+  line-height: 1.35;
+  &::before {
     content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform 0.7s var(--ease-out-soft);
-  }
-  &:hover::after {
-    transform: translateX(120%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-orange);
+    flex: none;
   }
 }
-@utility btn-white {
-  @apply inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-bold transition-colors;
-  @apply bg-white text-orange-deep shadow-[0_8px_20px_-8px_rgb(0_0_0/0.35)] hover:bg-orange-tint;
+
+@utility lead {
+  @apply text-lg text-ink-soft;
+  line-height: 1.65;
+}
+
+/* Buttons (design: pill, 49px tall, 14px extra-bold, lift on hover) */
+@utility btn-base {
+  @apply inline-flex min-h-[49px] items-center justify-center gap-2.5 rounded-pill border border-transparent px-5.5 text-sm leading-tight font-extrabold;
+  transition: background 0.2s, transform 0.2s, color 0.2s, border-color 0.2s;
+  &:hover { transform: translateY(-2px); }
+}
+@utility btn-primary {
+  @apply btn-base bg-orange text-button-ink hover:bg-orange-hover;
 }
 @utility btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-bold transition-colors;
-  @apply bg-teal text-white hover:bg-teal-dark;
+  @apply btn-base bg-teal text-white hover:bg-teal-dark;
 }
 @utility btn-outline {
-  @apply inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-bold transition-colors;
-  @apply border-2 border-teal text-teal hover:bg-teal hover:text-white;
+  @apply btn-base border-teal/60 text-teal-dark hover:bg-[#e7f0e8];
 }
 @utility btn-ghost-light {
-  @apply inline-flex items-center justify-center gap-2 rounded-pill px-6 py-3 text-base font-bold transition-colors;
-  @apply border-2 border-white/80 text-white hover:bg-white hover:text-teal;
+  @apply btn-base border-white/60 text-white hover:bg-white/15;
+}
+@utility btn-white {
+  @apply btn-base bg-white text-teal-dark hover:bg-sage;
 }
 
-/* Hover lift for clickable cards */
+/* Underlined text link (design) */
+@utility text-link {
+  @apply inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-teal-dark underline underline-offset-4;
+}
+
+/* Small pill tag */
+@utility tag {
+  @apply inline-block rounded-pill bg-teal-tint px-2.5 py-1 text-xs font-extrabold text-teal-dark;
+}
+
+/* Rounded square icon chip */
+@utility icon-chip {
+  @apply grid size-[37px] flex-none place-items-center rounded-[10px] bg-[#dfefe2] text-teal-dark;
+}
+
+/* Hover lift for clickable cards (design: -5px + stronger shadow) */
+/* Hover lift. Motion properties are split so animations never cancel each other:
+   scroll-reveal → transform/opacity · card float → translate · hover lift → scale + shadow */
 @utility lift {
-  /* Tailwind v4 moves with the `translate` property, so transition that (not `transform`) */
-  @apply transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-xl;
+  transition: scale 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft);
+  &:hover {
+    scale: 1.03;
+    box-shadow: var(--shadow-lift);
+  }
 }
 
-/* Cards — all carry a soft teal "floating" shadow */
+/* Cards */
 @utility card {
-  @apply rounded-card border border-line bg-white p-6 shadow-float md:p-8;
+  @apply rounded-card border border-teal-dark/12 bg-white p-6 shadow-float md:p-7;
 }
 @utility card-teal {
-  @apply rounded-card border-2 border-teal bg-teal-tint p-6 shadow-float md:p-8;
+  @apply rounded-card bg-sage p-6 shadow-float md:p-7;
 }
 @utility card-orange {
-  @apply rounded-card border-2 border-orange bg-orange-tint p-6 shadow-float md:p-8;
+  @apply rounded-card bg-food p-6 shadow-float md:p-7;
 }
-/* Strong "shouting" cards for the most important content */
 @utility card-solid-teal {
   @apply rounded-card bg-teal p-6 text-white shadow-float-lg md:p-8;
   & h2, & h3, & h4 { color: white; }
+  & h2 em, & h3 em { color: var(--color-peach); }
 }
 @utility card-solid-orange {
-  /* #B8501A keeps white body text at 5:1 contrast */
+  /* rust keeps white text at 5.7:1 */
   @apply rounded-card bg-orange-deep p-6 text-white shadow-float-lg md:p-8;
   & h2, & h3, & h4 { color: white; }
+}
+
+/* Organic cut-corner photo frames (design) */
+@utility photo-hero {
+  border-radius: 145px 26px 125px 26px;
+  @media (max-width: 1100px) { border-radius: 110px 24px 85px 24px; }
+  @media (max-width: 485px) { border-radius: 75px 20px 64px 20px; }
+}
+@utility photo-organic {
+  border-radius: 100px 22px 85px 22px;
+  @media (max-width: 485px) { border-radius: 64px 18px 54px 18px; }
 }
 
 /* Gentle continuous bob, staggered via --float-delay */
 @utility floating {
   animation: var(--animate-float);
   animation-delay: var(--float-delay, 0s);
+  will-change: transform;
 }

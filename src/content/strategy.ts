@@ -56,6 +56,38 @@ export const strategicObjectives: StrategicObjective[] = [
   },
 ];
 
+/** Three headline priorities for "Creating change that lasts" (Figma design; matches plan outcomes). */
+export const impactPriorities: { title: string; text: string; icon: "sprout" | "leaf" | "people" }[] = [
+  {
+    title: "Stronger livelihoods",
+    text: "Improve farming and fishing livelihoods, food security and access to markets.",
+    icon: "sprout",
+  },
+  {
+    title: "Healthier ecosystems",
+    text: "Support community-led restoration and resilience to a changing climate.",
+    icon: "leaf",
+  },
+  {
+    title: "More inclusive opportunities",
+    text: "Expand access to skills, enterprise and employment pathways for women, young people and persons with disabilities.",
+    icon: "people",
+  },
+];
+
+export const impactNote =
+  "These are the changes we are working towards, not claims of results already achieved. Verified results will be published here as our monitoring framework reports them, starting with the 2029 mid-term review.";
+
+/** Intended changes by 2031 (plan 4.4.2), condensed. */
+export const intendedChanges: string[] = [
+  "Farming and fishing households have stronger productive capacity, market participation and enterprise performance, and capture more value from their resources.",
+  "Communities are better able to protect, restore and sustainably manage natural resources while developing viable green economic opportunities.",
+  "Women, young people and persons with disabilities have better access to relevant skills, enterprise support, employment pathways and economic participation.",
+  "Young people have clearer pathways connecting sports and talent development to skills, mentorship, apprenticeship and livelihoods.",
+  "Communities and local institutions show stronger collaboration, peaceful coexistence, environmental responsibility and locally led development.",
+  "Desert Pasture has the governance, systems, partnerships, financial capacity and credibility to deliver its mandate sustainably.",
+];
+
 /** Theory of Change (4.3, Figure 2). */
 export const theoryOfChange = {
   statement:

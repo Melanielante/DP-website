@@ -23,6 +23,9 @@ export type Programme = {
   title: string;
   shortTitle: string;
   tone: "teal" | "orange";
+  /** Card background tint and icon from the Figma design. */
+  cardTone: "food" | "climate" | "skills";
+  icon: "sprout" | "leaf" | "people";
   /** One line for cards and menus. */
   tagline: string;
   /** Hero intro on the programme page. */
@@ -45,12 +48,14 @@ export const programmes: Programme[] = [
     title: "Sustainable Food Systems",
     shortTitle: "Food Systems",
     tone: "teal",
+    cardTone: "food",
+    icon: "sprout",
     tagline: "Helping farming and fishing households grow more, lose less and earn more.",
     intro:
       "We support smallholder farmers and fishing communities to move beyond subsistence towards productive, profitable and resilient livelihoods, with better food and nutrition at home.",
     image: {
-      src: "/images/food-systems-aquaculture.jpg",
-      alt: "Fish farmers in life jackets hauling a net at floating fish cages on a lake",
+      src: "/images/work/peanut-sorting-migori.webp",
+      alt: "Women and girls sorting groundnuts for peanut value addition in Migori County",
     },
     whyItMatters:
       "Agriculture, forestry and fishing make up more than a fifth of Kenya's economy, yet many smallholder farmers and fishers capture little of the value they produce. They face low productivity, weak market links, post-harvest losses and a changing climate. Growing more food is not enough on its own. Households also need markets, value addition and better nutrition.",
@@ -144,12 +149,14 @@ export const programmes: Programme[] = [
     title: "Climate Action & Environmental Stewardship",
     shortTitle: "Climate Action",
     tone: "orange",
+    cardTone: "climate",
+    icon: "leaf",
     tagline: "Restoring landscapes, managing waste and creating green jobs.",
     intro:
       "We work with communities to restore and protect their environment, build resilience to climate shocks and turn environmental care into income through green enterprise.",
     image: {
-      src: "/images/climate-cleanup.jpg",
-      alt: "Community members in high-visibility vests clearing waste with rakes and sacks",
+      src: "/images/work/dryland-farming-baringo.webp",
+      alt: "Women beside thriving vegetable plots on dryland in Baringo County",
     },
     whyItMatters:
       "Kenya's average temperature has risen by about 0.88°C since 1960, with more variable rainfall, heat extremes, floods and droughts. Deforestation, soil degradation and poorly managed waste add to the pressure on the land, water and public spaces that livelihoods depend on. Restoration and good waste management can also create jobs and enterprise.",
@@ -233,12 +240,14 @@ export const programmes: Programme[] = [
     title: "Social Action & Skills Development",
     shortTitle: "Social Action & Skills",
     tone: "teal",
+    cardTone: "skills",
+    icon: "people",
     tagline: "Women in Business, youth skills, sports pathways and Youth4Youths.",
     intro:
       "We open pathways for women, young people and persons with disabilities through enterprise, practical skills, mentorship, sports and talent, and we build youth leadership for peaceful, cohesive communities.",
     image: {
-      src: "/images/youth-sports.jpg",
-      alt: "Girls in green kits playing football on a red-earth pitch",
+      src: "/images/work/youth-graduation-group.webp",
+      alt: "Youth entrepreneurship graduates celebrating in gowns and red sashes",
     },
     whyItMatters:
       "Informal work makes up 87.2% of recorded employment in Kenya. Young people face skills mismatches and limited routes into work, women-owned businesses struggle to access finance and markets, and persons with disabilities meet barriers to training and employment. Talent is everywhere, but the pathways that connect skills, sports, enterprise and livelihoods are often broken.",

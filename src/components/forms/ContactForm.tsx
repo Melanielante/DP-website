@@ -6,10 +6,10 @@ import { submitContact } from "@/app/actions";
 import { contactTopics, initialFormState } from "@/lib/forms";
 import { Field, FormMessage, Honeypot, describedBy, inputClass } from "./Field";
 
-export default function ContactForm() {
+export default function ContactForm({ defaultTopic }: { defaultTopic?: (typeof contactTopics)[number] } = {}) {
   const [state, action, pending] = useActionState(submitContact, initialFormState);
   const e = state.errors ?? {};
-  const v = state.values ?? {};
+  const v = state.values ?? (defaultTopic ? { topic: defaultTopic } : {});
 
   if (state.status === "success") {
     return <FormMessage status="success" message={state.message} />;

@@ -35,7 +35,7 @@ export default function DonateBand({
             Donate now
             <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-1" />
           </Link>
-          <Link href="/get-involved" className="btn-ghost-light px-8 py-4 text-lg">
+          <Link href="/partnerships" className="btn-ghost-light px-8 py-4 text-lg">
             Other ways to help
           </Link>
         </div>

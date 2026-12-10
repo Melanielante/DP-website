@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
+// Design: 46px tall, 9px radius, teal-tinted border on white.
 export const inputClass =
-  "mt-2 block w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/60 focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none aria-[invalid=true]:border-orange-deep";
+  "mt-1.5 block min-h-[46px] w-full rounded-[9px] border border-teal/45 bg-white px-3 py-2 text-base text-ink placeholder:text-ink-soft/60 focus:border-teal focus:ring-2 focus:ring-teal/20 focus:outline-none aria-[invalid=true]:border-orange-deep";
 
 /** Label + control + hint + error, wired up with aria attributes. */
 export function Field({

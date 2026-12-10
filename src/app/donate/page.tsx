@@ -24,7 +24,8 @@ export default function DonatePage() {
         eyebrow="Donate"
         title={donateHeadline}
         intro={donateIntro}
-        image="/images/climate-cleanup.jpg"
+        image="/images/work/youth-sports-community.webp"
+        imageAlt="Young people and community members gathered for a Youth for Sports day"
         actions={
           <a href="#give" className="btn-primary group px-8 py-4 text-lg">
             <HeartIcon className="size-5" /> Give today
@@ -120,7 +121,7 @@ export default function DonatePage() {
             {whatYourGiftSupports.map((w, i) => (
               <Link
                 key={w.title}
-                href={`/what-we-do/${w.programme}`}
+                href={`/programmes/${w.programme}`}
                 className="group lift floating rounded-card bg-white/10 p-7 ring-1 ring-white/20 backdrop-blur-sm hover:bg-white/15"
                 style={{ ["--float-delay" as string]: `${i * 1.1}s` }}
               >
@@ -181,7 +182,7 @@ export default function DonatePage() {
         title="Questions about giving?"
         text="We'd be glad to talk about how your support can make the biggest difference."
         primary={{ label: "Contact us", href: "/contact" }}
-        secondary={{ label: "Our Strategy", href: "/about/strategy" }}
+        secondary={{ label: "Our Impact", href: "/impact" }}
       />
     </>
   );

@@ -1,57 +1,43 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
-import ArchMotif from "@/components/motion/ArchMotif";
+import { OrganicPhoto, Spark } from "@/components/design/Decor";
 
 type Props = {
   eyebrow?: string;
   title: string;
+  /** Final phrase in italic rust (design). */
+  highlight?: string;
   intro?: ReactNode;
-  /** Optional background photo (path under /public). Without it the hero is a calm teal-tint band. */
+  /** Optional photo shown beside the text in the design's cut-corner frame. */
   image?: string;
+  imageAlt?: string;
   actions?: ReactNode;
 };
 
-/** Top-of-page hero used on every inner page. Content glides in; the logo arch draws itself in the background. */
-export default function PageHero({ eyebrow, title, intro, image, actions }: Props) {
-  const content = (light: boolean) => (
-    <>
-      {eyebrow && <span className={`eyebrow animate-enter ${light ? "text-orange-tint" : ""}`}>{eyebrow}</span>}
-      <h1 className={`animate-enter [animation-delay:100ms] ${light ? "text-white" : ""}`}>{title}</h1>
-      {intro && (
-        <p
-          className={`animate-enter mt-6 [animation-delay:220ms] ${
-            light ? "text-lg text-white/90 md:text-xl" : "lead"
-          }`}
-        >
-          {intro}
-        </p>
-      )}
-      {actions && <div className="animate-enter mt-8 flex flex-wrap gap-3 [animation-delay:340ms]">{actions}</div>}
-    </>
-  );
-
-  if (image) {
-    return (
-      <section className="relative isolate overflow-hidden bg-teal text-white">
-        <Image src={image} alt="" fill preload sizes="100vw" className="animate-ken-burns -z-20 object-cover" />
-        {/* Teal gradient keeps text readable over any photo */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-teal via-teal/85 to-teal/40" />
-        <ArchMotif
-          tone="light"
-          className="pointer-events-none absolute -right-12 -bottom-8 -z-10 hidden w-[28rem] opacity-[0.12] md:block"
-        />
-        <div className="container-site py-20 md:py-28">
-          <div className="max-w-2xl">{content(true)}</div>
-        </div>
-      </section>
-    );
-  }
-
+/** Cream page hero used on inner pages (design "page-hero"). */
+export default function PageHero({ eyebrow, title, highlight, intro, image, imageAlt = "", actions }: Props) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-line bg-teal-tint">
-      <ArchMotif className="pointer-events-none absolute -right-10 -bottom-10 -z-10 hidden w-[26rem] opacity-[0.22] md:block" />
-      <div className="container-site py-16 md:py-20">
-        <div className="max-w-3xl">{content(false)}</div>
+    <section className="relative overflow-hidden bg-cream py-[clamp(55px,8vw,110px)]">
+      <div className={`container-site ${image ? "grid items-center gap-10 md:grid-cols-2 lg:gap-20" : ""}`}>
+        <div className="max-w-3xl">
+          {eyebrow && <span className="eyebrow animate-enter">{eyebrow}</span>}
+          <h1 className="animate-enter mt-3 [animation-delay:100ms]">
+            {title}
+            {highlight && (
+              <>
+                {" "}
+                <em>{highlight}</em>
+              </>
+            )}
+          </h1>
+          {intro && <p className="animate-enter mt-4 max-w-[620px] text-lg text-ink-soft [animation-delay:200ms]">{intro}</p>}
+          {actions && <div className="animate-enter mt-8 flex flex-wrap gap-3 [animation-delay:300ms]">{actions}</div>}
+        </div>
+        {image && (
+          <div className="animate-enter relative [animation-delay:200ms]">
+            <Spark className="absolute -top-4 right-2 z-10 w-12 rotate-12" />
+            <OrganicPhoto src={image} alt={imageAlt} preload className="aspect-[1.3]" />
+          </div>
+        )}
       </div>
     </section>
   );
