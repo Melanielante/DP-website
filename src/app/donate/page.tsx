@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CheckList from "@/components/ui/CheckList";
+import CopyButton from "@/components/ui/CopyButton";
 import CtaBanner from "@/components/ui/CtaBanner";
 import { ArrowRightIcon, HeartIcon, ShieldIcon } from "@/components/ui/Icons";
 import PageHero from "@/components/ui/PageHero";
@@ -43,35 +44,79 @@ export default function DonatePage() {
           />
 
           {hasChannels ? (
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {mpesa && (
                 <div className="card-solid-teal floating">
                   <h3>M-Pesa</h3>
-                  <dl className="mt-5 space-y-3 text-lg">
-                    <div><dt className="text-sm text-white/75">Paybill number</dt><dd className="text-2xl font-black">{mpesa.paybill}</dd></div>
-                    <div><dt className="text-sm text-white/75">Account</dt><dd className="font-bold">{mpesa.account}</dd></div>
+                  <dl className="mt-5 space-y-3">
+                    <div>
+                      <dt className="text-sm text-white/75">Paybill (business) number</dt>
+                      <dd className="flex items-center text-3xl font-black tracking-wide">
+                        {mpesa.paybill}
+                        <CopyButton value={mpesa.paybill} label="paybill number" light />
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm text-white/75">Account number</dt>
+                      <dd className="flex items-center text-xl font-bold tracking-wide">
+                        {mpesa.account}
+                        <CopyButton value={mpesa.account} label="M-Pesa account number" light />
+                      </dd>
+                    </div>
                   </dl>
+                  <ol className="mt-5 list-decimal space-y-1 border-t border-white/15 pt-4 pl-5 text-sm text-white/90">
+                    <li>Go to M-Pesa, then Lipa na M-Pesa</li>
+                    <li>Select Pay Bill</li>
+                    <li>Business number: <strong>{mpesa.paybill}</strong></li>
+                    <li>Account number: <strong>{mpesa.account}</strong></li>
+                    <li>Enter the amount and your PIN</li>
+                  </ol>
                 </div>
               )}
               {bank && (
                 <div className="card floating [--float-delay:1.2s]">
                   <h3>Bank transfer</h3>
-                  <dl className="mt-5 space-y-2">
+                  <dl className="mt-5 space-y-3">
                     <div><dt className="text-sm text-ink-soft">Bank</dt><dd className="font-bold">{bank.bankName}</dd></div>
                     <div><dt className="text-sm text-ink-soft">Account name</dt><dd className="font-bold">{bank.accountName}</dd></div>
-                    <div><dt className="text-sm text-ink-soft">Account number</dt><dd className="font-bold">{bank.accountNumber}</dd></div>
-                    <div><dt className="text-sm text-ink-soft">Branch</dt><dd className="font-bold">{bank.branch}</dd></div>
-                    {bank.swift && <div><dt className="text-sm text-ink-soft">SWIFT</dt><dd className="font-bold">{bank.swift}</dd></div>}
+                    <div>
+                      <dt className="text-sm text-ink-soft">Account number</dt>
+                      <dd className="flex items-center text-xl font-bold tracking-wide">
+                        {bank.accountNumber}
+                        <CopyButton value={bank.accountNumber} label="bank account number" />
+                      </dd>
+                    </div>
+                    {bank.branch && <div><dt className="text-sm text-ink-soft">Branch</dt><dd className="font-bold">{bank.branch}</dd></div>}
+                    {bank.swift && (
+                      <div>
+                        <dt className="text-sm text-ink-soft">SWIFT code (international transfers)</dt>
+                        <dd className="flex items-center font-bold tracking-wide">
+                          {bank.swift}
+                          <CopyButton value={bank.swift} label="SWIFT code" />
+                        </dd>
+                      </div>
+                    )}
                   </dl>
                 </div>
               )}
-              {onlineUrl && (
+              {onlineUrl ? (
                 <div className="card-solid-orange floating [--float-delay:2.4s]">
                   <h3>Give online</h3>
                   <p className="mt-3 text-white/90">Give securely by card.</p>
                   <a href={onlineUrl} target="_blank" rel="noopener noreferrer" className="btn-white mt-6">
                     Donate online <ArrowRightIcon className="size-4" />
                   </a>
+                </div>
+              ) : (
+                <div className="card-solid-orange floating flex flex-col md:col-span-2 lg:col-span-1 [--float-delay:2.4s]">
+                  <HeartIcon className="size-9 text-white" />
+                  <h3 className="mt-4">Pledge or ask us</h3>
+                  <p className="mt-3 flex-1 text-white/90">
+                    Planning a larger gift, a regular donation or a gift from your business? Tell us and we&rsquo;ll be in touch.
+                  </p>
+                  <Link href="/contact" className="btn-white mt-6 self-start">
+                    Contact us <ArrowRightIcon className="size-4" />
+                  </Link>
                 </div>
               )}
             </div>

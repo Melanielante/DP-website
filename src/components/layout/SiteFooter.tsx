@@ -32,11 +32,11 @@ export default function SiteFooter() {
         {/* Brand */}
         <div>
           {/* Official logo on a light tile so the teal arch stays visible on dark green */}
-          <Link href="/" aria-label="Desert Pasture — home" className="inline-block rounded-2xl bg-cream px-4 py-3">
-            <Image src="/brand/logo.png" alt="Desert Pasture" width={412} height={234} className="h-14 w-auto" />
+          <Link href="/" aria-label="Desert Pasture — home" className="inline-block rounded-2xl bg-cream px-5 py-4">
+            <Image src="/brand/logo.png" alt="Desert Pasture" width={412} height={234} className="h-20 w-auto md:h-24" />
           </Link>
           <p className="mt-4 font-bold">{site.tagline}</p>
-          <p className="mt-2 text-white/80">An independent Kenyan national development organisation.</p>
+          <p className="mt-2 text-white/80">A Kenyan national development organisation.</p>
           {socials.length > 0 && (
             <ul className="mt-5 flex gap-2">
               {socials.map(({ label, href, Icon }) => (

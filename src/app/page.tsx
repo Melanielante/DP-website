@@ -65,11 +65,11 @@ export default function HomePage() {
             <HeroLines className="absolute -right-11 -bottom-8 w-40 -rotate-3 md:-right-[68px] md:w-[225px]" />
             <Spark className="absolute -top-4 -right-4 z-10 w-[42px] rotate-12 md:-right-6 md:w-[53px]" />
             <OrganicPhoto
-              src="/images/design/hero.webp"
-              alt="Illustrative scene of Kenyan women harvesting leafy greens together"
+              src="/images/work/dryland-women-group-baringo.webp"
+              alt="Women's group in green shirts and traditional beaded collars standing among maize and leafy greens on a dryland farm in Baringo County"
               shape="hero"
               preload
-              position="center 36%"
+              position="center 45%"
               className="aspect-[1.13] md:aspect-[1.02]"
             />
             <FloatingBadge icon={<SproutIcon className="size-5" />} angle={-6} className="top-[19%] -left-2.5 md:-left-8">
@@ -126,8 +126,9 @@ export default function HomePage() {
         <div className="container-site grid items-center gap-[clamp(24px,6vw,90px)] md:grid-cols-2">
           <div className="relative">
             <OrganicPhoto
-              src="/images/design/community.webp"
-              alt="Illustrative scene of two Kenyan women walking through cultivated fields"
+              src="/images/work/cassava-sah-screenhouse-visit.webp"
+              alt="Visitors inspecting rows of cassava seedlings in a screenhouse in Kakamega County, part of community research using Semi Autotrophic Hydroponic technology"
+              position="center 45%"
               className="aspect-[1.25]"
             />
             <Spark className="absolute -top-5 right-0 w-12" />
@@ -138,7 +139,7 @@ export default function HomePage() {
           <div>
             <SectionHeading eyebrow="Who we are" title="Change Begins When" highlight="Communities Lead." />
             <p data-reveal className="mt-4 text-ink">
-              Desert Pasture is an independent Kenyan national development organisation. We work alongside
+              Desert Pasture is a Kenyan national development organisation. We work alongside
               communities across all 47 counties to build on their knowledge, strengths and ambitions.
             </p>
             <blockquote data-reveal className="my-5 border-l-[3px] border-orange py-2 pl-4 font-display text-[19px] font-extrabold text-teal-dark">

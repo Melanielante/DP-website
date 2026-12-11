@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRightIcon, CloseIcon, PinIcon } from "@/components/ui/Icons";
+import { featuredCountyTotal } from "@/content/footprint";
+import { presenceDots } from "@/content/kenyaPresence";
 import { counties, KENYA_VIEWBOX, type County } from "@/content/kenyaCounties";
 import { regionCounts, regionOf, regions } from "@/content/kenyaRegions";
 import { projects, type Project } from "@/content/projects";
@@ -133,7 +135,7 @@ export default function KenyaMap3D() {
             </div>
             <div className="rounded-2xl bg-white/[0.07] p-3 ring-1 ring-white/12">
               <dt className="text-white/70">Featured project counties</dt>
-              <dd className="font-display text-2xl font-extrabold text-peach">{workCounties.length}</dd>
+              <dd className="font-display text-2xl font-extrabold text-peach">{featuredCountyTotal}</dd>
             </div>
           </dl>
 
@@ -162,7 +164,10 @@ export default function KenyaMap3D() {
               </li>
             ))}
             <li className="col-span-2 mt-1 flex items-center gap-2">
-              <span className="size-3 rounded-full bg-orange ring-2 ring-orange/40" aria-hidden /> Featured project
+              <span className="size-2.5 flex-none rounded-full bg-cream ring-2 ring-teal-dark" aria-hidden /> Our presence
+            </li>
+            <li className="col-span-2 flex items-center gap-2">
+              <span className="size-3 flex-none rounded-full bg-orange ring-2 ring-orange/40" aria-hidden /> Featured project
             </li>
           </ul>
         </div>
@@ -216,6 +221,24 @@ export default function KenyaMap3D() {
 
                 {/* Lifted county: shadow, extruded side wall, raised top face */}
                 {liftedCounty && <LiftedCounty key={liftedCounty.iso} county={liftedCounty} />}
+
+                {/* Presence dots (1–3 per county, inside its outline); they rise with a lifted county */}
+                <g aria-hidden pointerEvents="none" className="kenya-presence">
+                  {counties.map((c) =>
+                    (presenceDots[c.iso] ?? []).map(([x, y], j) => (
+                      <circle
+                        key={`${c.iso}-${j}`}
+                        cx={x}
+                        cy={y - (lifted === c.iso ? LIFT : 0)}
+                        r="2.8"
+                        fill="#fff9ef"
+                        stroke="#004c48"
+                        strokeWidth="1.1"
+                        opacity={selected && selected !== c.iso ? 0.35 : 0.95}
+                      />
+                    )),
+                  )}
+                </g>
 
                 {/* Project pins: pointer-events none so hovering a pin still lifts/selects its county */}
                 <g aria-hidden pointerEvents="none">

@@ -97,6 +97,7 @@ export const projects: Project[] = [
       { src: `${W}/dryland-farming-baringo.webp`, alt: "Women in traditional beaded collars beside thriving vegetable plots in Baringo County" },
       { src: `${W}/dryland-women-baringo.webp`, alt: "A women's group standing among crops in a dryland garden in Baringo County" },
       { src: `${W}/dryland-field-day-baringo.webp`, alt: "Community members and visitors at a conservation agriculture field day in Baringo County" },
+      { src: `${W}/dryland-water-pan-baringo.webp`, alt: "A lined water pan surrounded by greenery, storing water for crops as part of water-for-livelihoods work" },
     ],
   },
   {
@@ -124,10 +125,12 @@ export const projects: Project[] = [
 ];
 
 /** Headline stats for Home and the Work in Action page (organisation-supplied figures only). */
+// Organisation-wide totals across all programmes (confirmed by Desert Pasture, Dec 2026).
+// The youth entrepreneurship project above keeps its own cohort figures (35 / 10+).
 export const workStats: { value: string; label: string }[] = [
-  { value: "35", label: "young people graduated in entrepreneurship" },
-  { value: "10+", label: "graduates into placements and jobs" },
-  { value: String(projects.length), label: "initiatives featured" },
+  { value: "535", label: "young people graduated" },
+  { value: "110+", label: "graduates into placements" },
+  { value: "17", label: "initiatives featured" },
   { value: "47", label: "counties in our national mandate" },
 ];
 

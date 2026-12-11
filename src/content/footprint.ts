@@ -15,6 +15,12 @@ export type ActiveCounty = {
 
 export const activeCounties: ActiveCounty[] = [];
 
+/**
+ * Number of counties with featured projects, as confirmed by Desert Pasture (Dec 2026).
+ * Shown on the map panel. Only counties named in content/projects.ts get an orange project pin.
+ */
+export const featuredCountyTotal = 17;
+
 /** How priority areas are chosen (plan 4.10.2), condensed. */
 export const prioritisationCriteria = [
   "Poverty and economic vulnerability",

@@ -69,9 +69,9 @@ export default function SiteHeader() {
           solid ? "bg-white shadow-[0_2px_20px_rgb(23_60_48/0.07)]" : "bg-cream"
         }`}
       >
-        <div className="container-site flex min-h-[69px] items-center justify-between gap-4 lg:min-h-[88px]">
+        <div className="container-site flex min-h-[69px] items-center justify-between gap-4 py-0.5 lg:min-h-[88px]">
           <Link href="/" className="shrink-0" aria-label="Desert Pasture — home">
-            <Image src="/brand/logo.png" alt="Desert Pasture" width={412} height={234} preload className="h-12 w-auto lg:h-14" />
+            <Image src="/brand/logo.png" alt="Desert Pasture" width={412} height={234} preload className="h-[62px] w-auto lg:h-[82px]" />
           </Link>
 
           {/* Desktop navigation */}

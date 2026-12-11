@@ -87,7 +87,7 @@ export function WorkTeaser() {
             eyebrow="Our work in action"
             title="Not new to"
             highlight="the work."
-            intro="Before registering as an independent organisation, our people were already working alongside communities across Kenya. Here is some of that work."
+            intro="For years, our people have been working alongside communities across Kenya. Here is some of that work."
           />
           <Link href="/our-work" className="btn-outline group shrink-0">
             All projects

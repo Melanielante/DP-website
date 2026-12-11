@@ -33,11 +33,11 @@ export const story: TitledText[] = [
   },
   {
     title: "Not new to the work",
-    text: "Although we are newly registered, our people are not new to this work. For several years our leadership and volunteers have worked alongside farming and fishing households, women entrepreneurs and young people, including through the Women in Business and Youth4Youths initiatives, in several counties across Kenya.",
+    text: "For several years our leadership and volunteers have worked alongside farming and fishing households, women entrepreneurs and young people, including through the Women in Business and Youth4Youths initiatives, in several counties across Kenya.",
   },
   {
-    title: "Independent and national",
-    text: "Desert Pasture has now separated from the Church and is concluding its registration as a national Non-Governmental Organisation under Kenya's Public Benefit Organisations framework. We have our own Board of Directors, governance, finances and operations, and a mandate that covers all 47 counties.",
+    title: "Registered and national",
+    text: "Desert Pasture is registered as a national Non-Governmental Organisation under Kenya's Public Benefit Organisations framework. We have our own Board of Directors, governance, finances and operations, and a mandate that covers all 47 counties.",
   },
   {
     title: "Heritage that serves everyone",
@@ -200,8 +200,8 @@ export const chairMessage = {
   role: "Chair, Board of Directors and Acting Executive Director",
   paragraphs: [
     "Welcome to Desert Pasture. Our name carries a simple conviction: that dry places can become green pastures when people have the knowledge, skills, resources and support to transform them.",
-    "We are a new organisation in law, but not new to the work. For years, the people behind Desert Pasture have walked alongside farming and fishing families, women entrepreneurs and young people across Kenya. What we have learned is that lasting change comes when livelihoods, care for the environment and inclusion move forward together.",
-    "Our first Strategic Plan, for 2027 to 2031, sets out how we will do this: through sustainable food systems, climate action and environmental stewardship, and social action and skills development. Just as importantly, it commits us to building an organisation that is accountable for every shilling entrusted to it and safe for every person it serves.",
+    "For years, the people behind Desert Pasture have walked alongside farming and fishing families, women entrepreneurs and young people across Kenya. What we have learned is that lasting change comes when livelihoods, care for the environment and inclusion move forward together.",
+    "Our Strategic Plan for 2027 to 2031 sets out how we will do this: through sustainable food systems, climate action and environmental stewardship, and social action and skills development. Just as importantly, it commits us to building an organisation that is accountable for every shilling entrusted to it and safe for every person it serves.",
     "We carry forward the values of compassion, integrity and service that shaped us, and we serve every community, whatever their faith or background.",
     "I invite government, development partners, the private sector, community organisations and all people of goodwill to walk with us.",
   ],

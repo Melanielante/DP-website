@@ -114,5 +114,5 @@ export const partnershipPrinciples = [
   { title: "Aligned", text: "Every partnership advances our vision, mission and strategic objectives." },
   { title: "Mutual value", text: "Clear value for partners and, above all, for communities." },
   { title: "Transparent", text: "Resources managed under clear agreements, policies and reporting." },
-  { title: "Independent", text: "We never compromise our integrity or inclusive mandate for funding." },
+  { title: "Principled", text: "We never compromise our integrity or inclusive mandate for funding." },
 ];

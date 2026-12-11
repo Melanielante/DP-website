@@ -21,14 +21,19 @@ export const board: BoardMember[] = [
     note: "Serving as Acting Executive Director during the transition",
     photo: "/images/board/peter-aluoch.webp",
   },
-  { name: "Roseline Akoth Oluoch", role: "Secretary" },
-  { name: "Nancy Akoth Odhiambo", role: "Treasurer", note: "Leads Board oversight of finance, audit and risk" },
-  { name: "Joseph Ochola", role: "Member" },
-  { name: "Jane Muthoni Nginyo", role: "Member" },
+  { name: "Roseline Akoth Oluoch", role: "Secretary", photo: "/images/board/roseline-oluoch.webp" },
+  {
+    name: "Nancy Akoth Odhiambo",
+    role: "Treasurer",
+    note: "Leads Board oversight of finance, audit and risk",
+    photo: "/images/board/nancy-odhiambo.webp",
+  },
+  { name: "Maxwell Opiyo Aondo", role: "Member", photo: "/images/board/maxwell-aondo.webp" },
+  { name: "Melanie Akinyi", role: "Member", photo: "/images/board/melanie-akinyi.webp" },
 ];
 
 export const boardIntro =
-  "Desert Pasture is governed by an independent five-member Board of Directors that provides strategic leadership, oversight and accountability. Three of its five members are women.";
+  "Desert Pasture is governed by a five-member Board of Directors that provides strategic leadership, oversight and accountability. Three of its five members are women.";
 
 /** Transparency about the interim leadership arrangement (5.5.1). */
 export const interimArrangement = {

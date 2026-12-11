@@ -20,7 +20,7 @@ export default function OurWorkPage() {
         eyebrow="Our work in action"
         title="Not new to"
         highlight="the work."
-        intro="A new organisation in law, but our people have been working alongside young people, women, farmers and communities across Kenya for years. Here is some of that work."
+        intro="For years, our people have been working alongside young people, women, farmers and communities across Kenya. Here is some of that work."
         image="/images/work/youth-graduation-group-2.webp"
         imageAlt="Youth entrepreneurship graduates in gowns and red sashes celebrating together"
         actions={

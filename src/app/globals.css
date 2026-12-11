@@ -194,6 +194,8 @@
 }
 .kenya-3d .county.is-dim { opacity: 0.45; }
 .kenya-3d.is-armed .kenya-texture { opacity: 0; }
+.kenya-3d.is-armed .kenya-presence { opacity: 0; }
+.kenya-3d.is-in .kenya-presence { animation: pin-in 0.9s ease-out 1.5s both; }
 .kenya-3d.is-in .kenya-texture { animation: pin-in 1s ease-out 1.2s both; }
 @keyframes kenya-rise {
   from { transform: translateY(0); }

@@ -24,7 +24,7 @@ export default function AboutPage() {
         eyebrow="About us"
         title="Change begins when"
         highlight="communities lead."
-        intro="Empowering Communities. Transforming Lives. A new organisation in law, but not new to the work."
+        intro="Empowering Communities. Transforming Lives. Desert Pasture is a Kenyan national development organisation working alongside communities across all 47 counties."
         image="/images/work/dryland-women-baringo.webp"
         imageAlt="A women's group standing among crops in a dryland garden in Baringo County"
       />
@@ -33,7 +33,7 @@ export default function AboutPage() {
       <section className="section bg-white">
         <div className="container-site grid items-start gap-[clamp(24px,6vw,90px)] lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <SectionHeading eyebrow="Our story" title="Independent. Kenyan." highlight="Community-led." />
+            <SectionHeading eyebrow="Our story" title="Kenyan. National." highlight="Community-led." />
             <ol className="relative mt-8 space-y-8 border-l-2 border-teal/20 pl-8">
               {story.map((s, i) => (
                 <li key={s.title} className="relative">

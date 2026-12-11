@@ -97,3 +97,32 @@ export async function submitFeedback(_prev: FormState, data: FormData): Promise<
       : "Thank you. Your report has been received and will be handled confidentially.",
   };
 }
+
+export async function requestPlan(_prev: FormState, data: FormData): Promise<FormState> {
+  if (field(data, "website")) return { status: "success", message: "Thank you, your request has been sent." };
+
+  const values = {
+    name: field(data, "name", 200),
+    email: field(data, "email", 200),
+    organisation: field(data, "organisation", 200),
+    purpose: field(data, "purpose", 1000),
+  };
+  const errors: Record<string, string> = {};
+  if (!values.name) errors.name = "Please enter your name.";
+  if (!EMAIL_RE.test(values.email)) errors.email = "Please enter a valid email address.";
+  if (data.get("consent") !== "on") errors.consent = "Please confirm we may use your details to send the plan.";
+
+  const echo = { ...values, consent: data.get("consent") === "on" ? "on" : "" };
+  if (Object.keys(errors).length) {
+    return { status: "error", message: "Please check the highlighted fields.", errors, values: echo };
+  }
+
+  const result = await deliver({ kind: "plan-request", ...values });
+  if (!result.ok) {
+    return { status: "error", message: result.reason === "not-configured" ? NOT_CONFIGURED : FAILED, values: echo };
+  }
+  return {
+    status: "success",
+    message: "Thank you. Your request has been sent, and we'll email you a copy of the Strategic Plan soon.",
+  };
+}

@@ -44,7 +44,7 @@ const initials = (name: string) =>
 
 // Structural facts from the plan (Table 6, 5.4.3, Figure 3) — not impact claims.
 const governanceFacts = [
-  { value: "5", label: "independent Board members" },
+  { value: "5", label: "Board members" },
   { value: "3", label: "women on the Board" },
   { value: "3", label: "Board committees" },
   { value: "6", label: "core organisational functions" },
@@ -71,7 +71,7 @@ export default function GovernancePage() {
         eyebrow="About us"
         title="Governance and"
         highlight="leadership."
-        intro="A credible organisation is built from the inside. We are committed to independent governance, transparency and accountability for every resource entrusted to us."
+        intro="A credible organisation is built from the inside. We are committed to good governance, transparency and accountability for every resource entrusted to us."
         actions={
           <>
             <a href="#board" className="btn-secondary">Meet the Board</a>
